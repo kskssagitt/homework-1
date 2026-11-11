@@ -103,3 +103,44 @@ models:
         description: "Номер дня недели от 1 до 7"
       - name: is_weekend
         description: "Признак выходного дня"
+
+  - name: fct_order_items
+    description: "Позиции заказов без тестовых заказов"
+    columns:
+      - name: order_item_id
+        description: "Номер позиции заказа"
+        data_tests: [unique, not_null]
+      - name: order_id
+        description: "Номер заказа"
+      - name: product_id
+        description: "Номер товара"
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_products')
+                field: product_id
+      - name: customer_id
+        description: "Номер клиента"
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+      - name: order_date
+        description: "Дата заказа"
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_dates')
+                field: date_day
+      - name: quantity
+        description: "Количество товара"
+      - name: unit_price
+        description: "Цена одной единицы товара"
+      - name: discount_amount
+        description: "Сумма скидки"
+      - name: line_amount
+        description: "Сумма позиции после скидки"
+      - name: is_confirmed
+        description: "Признак подтверждённого заказа"
+        data_tests: [not_null]
