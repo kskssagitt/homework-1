@@ -39,7 +39,7 @@ models:
       - name: first_paid_at
         description: "Время первой успешной оплаты; пусто, если оплат нет."
       - name: is_confirmed
-        description: "Подтверждённая покупка: статус paid и хотя бы одна успешная оплата."
+        description: '{{ doc("confirmed_order") }}'
         data_tests: [not_null]
 
         
@@ -151,5 +151,5 @@ models:
         description: "Сумма позиции после скидки"
         data_tests: [non_negative]
       - name: is_confirmed
-        description: "Признак подтверждённого заказа"
+        description: '{{ doc("confirmed_order") }}'
         data_tests: [not_null]
