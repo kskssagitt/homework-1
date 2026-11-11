@@ -58,3 +58,31 @@ models:
       - name: root_category_name
         description: "Название верхней категории: Electronics или Home."
         data_tests: [not_null]
+
+  - name: dim_customers
+    description: "Справочник всех клиентов с показателями подтверждённых покупок"
+    columns:
+      - name: customer_id
+        description: "Номер клиента"
+        data_tests: [unique, not_null]
+      - name: registered_at
+        description: "Дата и время регистрации клиента"
+      - name: registration_date
+        description: "Дата регистрации клиента без времени"
+      - name: city
+        description: "Город клиента"
+      - name: acquisition_channel
+        description: "Канал привлечения клиента"
+      - name: first_confirmed_order_id
+        description: "Номер первой подтверждённой покупки, пусто, если покупок нет"
+      - name: first_confirmed_at
+        description: "Время первой подтверждённой покупки, пусто, если покупок нет"
+      - name: confirmed_orders_count
+        description: "Количество подтверждённых покупок"
+        data_tests: [not_null]
+      - name: confirmed_revenue
+        description: "Сумма подтверждённых покупок в рублях"
+        data_tests: [not_null]
+      - name: is_buyer
+        description: "Есть ли у клиента хотя бы одна подтверждённая покупка"
+        data_tests: [not_null]
