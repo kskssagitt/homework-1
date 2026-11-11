@@ -25,6 +25,7 @@ models:
         description: "Статус заказа: paid, pending, returned, cancelled."
       - name: order_amount
         description: "Сумма заказа в рублях после скидок."
+        data_tests: [non_negative]
       - name: items_count
         description: "Количество разных товаров в заказе"
       - name: paid_amount
@@ -148,6 +149,7 @@ models:
         description: "Сумма скидки"
       - name: line_amount
         description: "Сумма позиции после скидки"
+        data_tests: [non_negative]
       - name: is_confirmed
         description: "Признак подтверждённого заказа"
         data_tests: [not_null]
