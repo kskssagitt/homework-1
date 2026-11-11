@@ -24,3 +24,19 @@ models:
         description: "Число неуспешных операций."
       - name: pending_operations_count
         description: "Число операций в ожидании."
+  - name: int_product_category_hierarchy
+    description: "Дерево категорий с названием непосредственного родителя и верхней категории."
+    columns:
+    - name: category_id
+      description: "Номер категории."
+      data_tests: [unique, not_null]
+    - name: parent_category_id
+      description: "Номер родительской категории; пусто для верхнего уровня."
+    - name: category_name
+      description: "Название категории."
+      data_tests: [unique, not_null]
+    - name: parent_category_name
+      description: "Название непосредственной родительской категории."
+    - name: root_category_name
+      description: "Название верхней категории: Electronics или Home."
+      data_tests: [not_null]
