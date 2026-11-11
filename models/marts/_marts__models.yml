@@ -86,3 +86,20 @@ models:
       - name: is_buyer
         description: "Есть ли у клиента хотя бы одна подтверждённая покупка"
         data_tests: [not_null]
+
+  - name: dim_dates
+    description: "Календарь всех дат заказов"
+    columns:
+      - name: date_day
+        description: "Дата"
+        data_tests: [unique, not_null]
+      - name: year
+        description: "Год"
+      - name: quarter
+        description: "Квартал"
+      - name: month
+        description: "Номер месяца"
+      - name: day_of_week
+        description: "Номер дня недели от 1 до 7"
+      - name: is_weekend
+        description: "Признак выходного дня"
