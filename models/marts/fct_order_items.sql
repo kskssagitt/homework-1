@@ -1,4 +1,10 @@
-{{ config(distributed_by='order_id', orientation='column') }}
+{{ config(
+    materialized='incremental',
+    unique_key='order_item_id',
+    incremental_strategy='delete+insert',
+    distributed_by='order_id',
+    orientation='column'
+) }}
 
 select
     items.order_item_id,
@@ -14,3 +20,10 @@ select
 from {{ ref('stg_shop__order_items') }} as items
 join {{ ref('fct_orders') }} as orders
     on items.order_id = orders.order_id
+
+{% if is_incremental() %}
+where items.order_id >= (
+    select max(order_id)
+    from {{ this }}
+)
+{% endif %}
